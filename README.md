@@ -29,7 +29,7 @@ device is sending, send commands or raw frames back, and keep a timestamped reco
 whole session.
 
 It is a commercial application from [Alithon Studio](https://alithon.com), shipping on
-Windows, macOS and Linux, with Free basic debugging and a 30-day Pro trial from first launch in direct downloads. **This repository is the official home
+Windows, macOS and Linux, in two editions: SPU Free, the whole debugger with allowances on the advanced tools, and SPU Pro without them. **This repository is the official home
 of its binary releases** — see [About this repository](#about-this-repository).
 
 What sets it apart from a plain terminal emulator:
@@ -398,12 +398,27 @@ The CRC calculator, with the standard families and a fully custom polynomial:
 
 ## Licensing
 
-Serial Port Utility offers **Free basic debugging** without an account and a **30-day Pro trial from first launch** in direct downloads. After the trial, Free remains available and saved project files and logs are kept; Pro-only configurations require Pro to use.
+Serial Port Utility comes in two editions, **SPU Free** and **SPU Pro**. Free needs no account and no payment, and nothing in it counts down. Pro is bought: as a license key, or as a monthly subscription in the Mac App Store build.
 
-- **Free:** one serial, TCP or UDP connection, text/Hex views, checksums and local logs. RFC 2217 client and quick sharing, Live Console, Live Relay and Live Share are also available, subject to cloud account traffic allowances. A local trial does not itself increase cloud allowance.
-- **Pro:** multiple connections, bridges, the Modbus request builder, X/YMODEM file transfer and settings sync.
-- **Personal and Enterprise:** both unlock the same Pro tools. Personal offers 1 month, 1 year, 3 years and lifetime; Enterprise offers 1 year, 3 years and lifetime, with organization purchasing and offline activation support. Website term licenses do not renew automatically.
-- **Mac App Store:** subscription prices, renewal and any trial offer are shown in the app. The direct-download trial does not carry over. Restore an Apple purchase with the same Apple Account; an existing website key can be entered in current App Store builds.
+- **Free:** up to 16 serial, TCP or UDP connections with bridges, text/Hex views, checksums, local logs, project files and settings sync. The advanced tools are included too, each within an allowance (below) that starts again every time SPU starts: enough to see a tool work with your device. RFC 2217 client and quick sharing, Live Console, Live Relay and Live Share are also available, subject to the account's monthly cloud traffic allowance.
+- **Pro:** removes every Free allowance and keeps up to 1,000 send-history entries (100 KB). When a license expires, SPU returns to Free and keeps saved project files and logs.
+- **Personal and Enterprise:** both unlock the same Pro tools. Personal offers 1 month, 1 year, 3 years and lifetime; the 1 month license is the cheapest way to use Pro on real work first. Enterprise offers 1 year, 3 years and lifetime, with organization purchasing and offline activation support. Website term licenses do not renew automatically.
+- **Mac App Store:** Pro is also a monthly App Store subscription, for that build only; its price and renewal terms are shown in the app. Restore an Apple purchase with the same Apple Account; an existing website key can be entered in current App Store builds.
+
+| Tool | SPU Free allowance |
+| --- | --- |
+| Modbus request builder | 5 frame inserts or copies each time SPU starts |
+| X/YMODEM file transfer | 3 transfers each time SPU starts, sending or receiving, files up to 128 KB |
+| Auto reply | 3 enabled rules per connection; 10 replies each time SPU starts, then replies pause |
+| Sequences | 3 runs each time SPU starts, the first 5 steps of each, repeated at most 3 times; `.spucmd` import only |
+| Lua scripts | 3 runs each time SPU starts, up to 5 minutes each; a run that fails or is stopped within 30 seconds does not count |
+| Real-time plot | The first 2 channels, 120 seconds of plotting each time SPU starts; CSV export and measuring cursors are Pro |
+| Protocol decode | 120 decode seconds each time SPU starts (only time spent decoding frames counts), the first frame template; CSV export is Pro |
+| Export Session / diagnostic pack | The most recent 500 records / 256 KB per connection |
+| Session replay | The first 10 minutes of each recording; recording itself has no limit |
+| Send history, local and synced | 10 entries, up to 1 KB |
+
+Counts cover all connections together unless the row says per connection. The [comparison on alithon.com](https://alithon.com/pricing/compare) is kept in step with the application.
 
 Follow the [installation guide](https://alithon.com/docs/getting-started#installation) and [purchase and activation guide](https://alithon.com/docs/support). Online key activation in current desktop builds requires sign-in; permanently binding the key is a separate, optional choice. Enterprise supports offline activation using the target computer's CID.
 
@@ -418,7 +433,9 @@ activates with its own user's account.
 
 The remote-access features above are available on **every edition**, including a free one. What
 a paid entitlement changes is the monthly cloud traffic allowance the Live Console, Live Relay
-and Live Share paths draw on.
+and Live Share paths draw on. It belongs to the signed-in account that a Pro key is bound to,
+or that holds the subscription; a key activated on a computer but not bound to an account
+leaves the account on the Free allowance.
 
 - [Pricing](https://alithon.com/pricing) · [Buy](https://alithon.com/regnow) ·
   [Look up an order](https://alithon.com/order/query) ·
