@@ -415,7 +415,7 @@ Serial Port Utility comes in two editions, **SPU Free** and **SPU Pro**. Free ne
 | Real-time plot | The first 2 channels, 120 seconds of plotting each time SPU starts; CSV export and measuring cursors are Pro |
 | Protocol decode | 120 decode seconds each time SPU starts (only time spent decoding frames counts), the first frame template; CSV export is Pro |
 | Export Session / diagnostic pack | The most recent 500 records / 256 KB per connection |
-| Session replay | The first 10 minutes of each recording; recording itself has no limit |
+| Session replay | The first 10 minutes of each recording; recording itself has no limit, and the plot and decoding in a replay use no allowance |
 | Send history, local and synced | 10 entries, up to 1 KB |
 
 Counts cover all connections together unless the row says per connection. The [comparison on alithon.com](https://alithon.com/pricing/compare) is kept in step with the application.
