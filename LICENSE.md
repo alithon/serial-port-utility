@@ -12,12 +12,12 @@ for convenience only — where the two differ, the Terms of Service govern.
 
 ## What you may do
 
-- Use Free basic debugging without a paid license. Direct downloads include **30 days of Pro from first launch**; after the trial, Free remains available and saved project files and logs are kept.
+- Use SPU Free without a paid license. It includes every tool; some run within usage allowances that start again each time the software starts. When a Pro license ends, the software returns to Free and saved project files and logs are kept.
 - Use Pro under a license purchased from [alithon.com](https://alithon.com),
   within the edition, term, quantity and activation scope shown at checkout. A personal
   license covers the named purchaser and their permitted devices; an enterprise license
   covers the purchasing organization and the purchased quantity.
-- Pass an unmodified installer on to a colleague who may use Free or obtain their own Pro license. Cloud traffic allowances and Mac App Store subscription offers are separate from the direct-download trial.
+- Pass an unmodified installer on to a colleague who may use Free or obtain their own Pro license. Mac App Store subscriptions cover the Mac App Store build only; cloud traffic allowances belong to the account.
 
 ## What you may not do
 
@@ -63,10 +63,10 @@ Copyright © 2026 Alithon Studio. 保留所有权利。
 具有约束力的条款是 alithon.com 上发布的[服务条款](https://alithon.com/terms)。以下摘要仅供
 参考；如有出入，以服务条款为准。
 
-**可以**：无需付费授权使用 Free 基础调试；直接下载版从首次启动起提供 **30 天 Pro 试用**，结束后仍可使用 Free，已保存的工程文件和日志会保留。凭在 [alithon.com](https://alithon.com) 购买的授权，在结算页所示的版本、期限、数量与激活范围内使用 Pro；把未经修改的安装包转给可使用 Free 或自行购买 Pro 授权的同事。云流量额度和 Mac App Store 订阅优惠不等同于直接下载版试用。
+**可以**：无需付费授权使用 SPU Free，它包含全部功能，其中部分功能有使用额度，每次启动软件后重新计算；Pro 授权结束后回到 Free，已保存的工程文件和日志会保留。凭在 [alithon.com](https://alithon.com) 购买的授权，在结算页所示的版本、期限、数量与激活范围内使用 Pro；把未经修改的安装包转给可使用 Free 或自行购买 Pro 授权的同事。Mac App Store 订阅只适用于 App Store 版；云流量额度属于账户。
 
 **不可以**：转售、出租、再授权或将其打包进其它产品；绕过、修改或模拟授权与激活机制，或共享
-授权密钥；删除或篡改版权、商标与许可声明；反向工程、反编译或反汇编（适用法律明确允许的范围
+授权码；删除或篡改版权、商标与许可声明；反向工程、反编译或反汇编（适用法律明确允许的范围
 除外）；重新发布经过修改的安装包，或分发冒充官方的构建。
 
 本仓库中的文字与截图版权归 Alithon Studio 所有。评测、教程与横向对比可在注明来源的前提下引用
