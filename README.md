@@ -315,6 +315,14 @@ it on the connection you already have.
 - Find bar with previous/next, case sensitivity and a filter mode that hides everything except
   matching lines — a live grep over the receive window.
 - Pause the display without closing the port; buffered data replays when you resume.
+- **Real-time plot** — draw the numbers a device prints as live curves above the receive
+  view: comma, space or tab separated text (VOFA+ FireWater and Arduino Serial Plotter lines
+  included), VOFA+ JustFloat, or a regular expression. Zoom, pan, per-channel statistics,
+  A/B measuring cursors, CSV and PNG export.
+- **Protocol decode view** — a Frames panel lists Modbus RTU, ASCII and TCP traffic as frames
+  with the CRC or LRC checked, requests paired with their responses and the round-trip time,
+  and registers and coils explained one by one. Frame templates describe a private protocol
+  the same way.
 
 ### Send what the device expects
 
@@ -332,6 +340,18 @@ it on the connection you already have.
   reflection and wire byte order, which can feed straight into the send frame.
 - Text that the selected encoding cannot represent is refused rather than silently replaced,
   and the status bar names the offending character.
+- Optional escape sequences in the send box — `\r` `\n` `\t` `\xHH` and more; a mistyped
+  escape refuses the frame instead of guessing a byte.
+- **Command library and sequences** — keep everyday commands as buttons on a command panel,
+  with shortcuts, and chain Send, Wait and Expect steps into a sequence that reports passed,
+  failed at step N, or stopped. The library is saved with the project and travels as a
+  `.spucmd` file.
+- **Auto reply** — rules that answer matching data by themselves (text, hex with `??`
+  wildcards, or a regular expression), so host software can be developed with no device at
+  hand.
+- **Lua scripts** — Lua 5.4 for flows that need variables, loops or binary parsing:
+  `sendLine`, `expect`, `sleep`, `string.pack` / `unpack` and checksum helpers, with an
+  editor, a syntax check and examples to start from.
 
 ### Keep a record
 
@@ -345,6 +365,13 @@ it on the connection you already have.
 - Save the whole workspace as a `.spu` session file and reopen it later with every port,
   format and display setting in place; the connection that was open at exit is restored on
   the next start.
+- **Session recording and replay** — record what every port sends and receives into one
+  `.spulog` file, bookmark a moment with F9, and replay it later in its own window at the
+  recorded pace or faster, with no port connected.
+- **Export what you need** — copy a selection as a C array, a hex dump or hex bytes; export
+  the session as CSV, JSON Lines or text.
+- **Diagnostic pack** — one `.zip` with what support needs, collected from a whitelist: the
+  license key, the account and the machine identifiers never go in, and nothing is uploaded.
 
 ### Out of the way when you need it to be
 
@@ -358,6 +385,9 @@ it on the connection you already have.
 - Configurable display font, colours and a display buffer of up to hundreds of megabytes.
 - Optional cloud sync ties device records, messages, orders and license status together for
   field-service work — and can be left alone entirely if you only want the terminal.
+- Light and dark appearance, following the system or chosen by hand, and a tabbed layout
+  next to the split ones.
+- Direct downloads check for a newer release in the background and say so in the status bar.
 - English and Simplified Chinese interface.
 
 ## Typical uses
