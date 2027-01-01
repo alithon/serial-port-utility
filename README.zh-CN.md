@@ -42,33 +42,52 @@
 
 ## 下载
 
+**[⬇ 获取最新版本](https://github.com/alithon/serial-port-utility/releases/latest)** ·
+[官网下载与 SHA-256 校验值](https://alithon.com/downloads?lang=zh)
+
+按处理器架构选择 **6.7.0** 安装包。Windows 文件名中的 `MMdd` 是四位构建日期（月、日）。
+
 | 平台 | 安装包 | 运行要求 |
 | --- | --- | --- |
-| **Windows** | `serial_port_utility_<版本>_<MMdd>.exe`（安装程序） | Windows 10 1809（内部版本 17763）及以上，64 位 |
-| **macOS** | `SerialPortUtility-v<版本>.dmg` | macOS 12 Monterey 及以上，**Apple 芯片** |
-| **Linux** | `serial-port-utility-v<版本>-linux-x86_64.tar.gz` | x86_64，glibc 2.35+（Ubuntu 22.04 及以上），需 Qt 6.8 运行库 |
+| **Windows x64** | `serial_port_utility_670_<MMdd>_x64.exe` | Windows 10 1809（内部版本 17763）及以上，Intel 或 AMD x64 |
+| **Windows ARM64** | `serial_port_utility_670_<MMdd>_arm64.exe` | 搭载 ARM64 处理器的 Windows 电脑 |
+| **macOS** | `SerialPortUtility-v6.7.0-universal.dmg` | macOS 12 Monterey 及以上，Apple 芯片或 Intel |
+| **Linux** | `serial-port-utility-v6.7.0-linux-x86_64.AppImage` | x86_64，Ubuntu 22.04 及以上，内含 Qt |
 
-**[⬇ 获取最新版本](https://github.com/alithon/serial-port-utility/releases/latest)**
-
-官网 [alithon.com/downloads](https://alithon.com/downloads) 同样提供下载，并列出每个安装包的
-SHA-256 —— 无论从哪里下载，都建议核对一次。
+**6.7.0 的两个 Windows 安装包均未签名。** SmartScreen 可能会显示警告。
+请通过上方的 GitHub 发布页或官网手动下载，核对对应文件的 SHA-256 后再安装。
+**从 Windows 版 6.7.0 升级到后续版本也需手动安装。**
 
 <details>
 <summary><b>各平台安装说明</b></summary>
 
-**Windows** —— 运行安装程序按提示完成即可。覆盖安装不会影响已有设置与授权。
+**Windows** —— 在下载目录打开 PowerShell，运行以下命令查看安装包的 SHA-256。
 
-**macOS** —— 从 `.dmg` 将应用复制到“应用程序”，并核对构建是否支持你的 Mac 架构。若首次启动被拦截，先确认下载来源，再查看**系统设置 → 隐私与安全性**，无需关闭系统整体安全保护。也可选择 Mac App Store 下载渠道。
-
-**Linux** —— 压缩包内是动态链接的可执行文件，需先安装 Qt 6.8 运行库
-（Qt Widgets、Network、SerialPort、Core5Compat）。请核对发行版仓库提供的版本：安装名称含 `qt6-*` 的包不代表已具备 Qt 6.8。按所选版本的运行库说明准备好环境后再启动：
-
-```bash
-tar xzf serial-port-utility-*-linux-x86_64.tar.gz
-./SerialPortUtility
+```powershell
+Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_*.exe | Format-List Path, Hash
 ```
 
-访问串口通常还需要加入 `dialout` 用户组：`sudo usermod -aG dialout $USER`（重新登录生效）。
+仅在校验值与官网公布的对应文件一致时运行安装程序。覆盖安装会保留已有设置与授权。
+
+**macOS** —— 打开通用版 `.dmg`，将应用拖到「应用程序」文件夹。直接下载版可通过
+**帮助 → 检查更新** 升级，Mac App Store 版由商店更新。
+
+**Linux** —— AppImage 自带 Qt 和插件。在下载目录中赋予文件执行权限并启动。
+
+```bash
+chmod +x serial-port-utility-v6.7.0-linux-x86_64.AppImage
+./serial-port-utility-v6.7.0-linux-x86_64.AppImage
+```
+
+若系统没有 FUSE，可解包后运行其中的启动程序。
+
+```bash
+./serial-port-utility-v6.7.0-linux-x86_64.AppImage --appimage-extract
+./squashfs-root/AppRun
+```
+
+在 Ubuntu 或 Debian 上，若访问属于 `dialout` 组的串口时提示权限不足，
+可运行 `sudo usermod -aG dialout "$USER"`，然后注销并重新登录。
 
 </details>
 
@@ -371,7 +390,7 @@ CRC 计算器，涵盖常用算法族与完全自定义的多项式：
 | --- | --- |
 | Modbus 请求构造器 | 每次启动 SPU 可插入或复制 5 次构帧 |
 | X/YMODEM 文件传输 | 每次启动 SPU 传输 3 次（发送、接收都算），单个文件不超过 128 KB |
-| 自动应答 | 每个连接启用 3 条规则；每次启动 SPU 回复 10 次，之后暂停回复 |
+| 自动应答 | 每个连接可启用 3 条规则，每次启动 SPU 后所有连接共可回复 100 次，含设备模拟和 Modbus 从站的应答 |
 | 序列 | 每次启动 SPU 运行 3 次，每次只跑前 5 步、重复最多 3 遍；`.spucmd` 只能导入 |
 | Lua 脚本 | 每次启动 SPU 运行 3 次，每次最长 5 分钟；30 秒内失败或被停止的运行不计次 |
 | 实时波形图 | 前 2 个通道，每次启动 SPU 绘图 120 秒；CSV 导出和测量游标属于 Pro |

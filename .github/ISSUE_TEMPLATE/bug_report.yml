@@ -16,8 +16,8 @@ body:
     id: version
     attributes:
       label: Version / 版本号
-      description: Help → About, e.g. `6.6.8 (0930)` — 帮助 → 关于
-      placeholder: "6.6.8 (0930)"
+      description: Help → About, e.g. `6.7.0 (0101)` — 帮助 → 关于
+      placeholder: "6.7.0 (0101)"
     validations:
       required: true
 
