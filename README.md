@@ -49,28 +49,31 @@ What sets it apart from a plain terminal emulator:
 **[⬇ Get the latest release](https://github.com/alithon/serial-port-utility/releases/latest)** ·
 [Official downloads and SHA-256 checksums](https://alithon.com/downloads)
 
-The first three downloads for **6.7.0** are listed below. The **Windows ARM64** installer
-is still pending and will be added later. In the Windows x64 filename, `MMdd` is the
-four-digit build date (month and day).
+**6.7.0** is available in the following formats. The **Windows ARM64** installer is pending.
 
 | Platform | File | Requirements |
 | --- | --- | --- |
-| **Windows x64** | `serial_port_utility_670_<MMdd>_x64.exe` | Windows 10 version 1809 (build 17763) or later, Intel or AMD x64 |
+| **Windows x64 installer** | `serial_port_utility_670_0101_x64.exe` | Windows 10 version 1809 (build 17763) or later, Intel or AMD x64 |
+| **Windows x64 ZIP** | [`serial_port_utility_670_0101_portable_x64.zip`](https://github.com/alithon/serial-port-utility/releases/download/v6.7.0/serial_port_utility_670_0101_portable_x64.zip) | Same requirements, no installation needed |
 | **macOS** | `SerialPortUtility-v6.7.0-universal.dmg` | macOS 12 Monterey or later, Apple silicon or Intel |
 | **Linux** | `serial-port-utility-v6.7.0-linux-x86_64.AppImage` | x86_64, Ubuntu 22.04 or later, Qt included |
 
-**The Windows x64 installer for 6.7.0 is unsigned.** SmartScreen may show a warning.
-Download the installer manually from GitHub Releases or the official site above.
-Verify its SHA-256 against the published value for that exact file before running it.
-**Upgrading from 6.7.0 on Windows x64 also requires manual installation.**
+**Windows x64 programs in 6.7.0 are unsigned.** SmartScreen may show a warning.
+Download from GitHub Releases or the official site above. Check the SHA-256 for
+the exact file you downloaded before running it. Upgrade manually.
+
+**Windows ZIP** — Close any installed copy, extract the entire ZIP into a new
+folder and open `SerialPortUtility.exe`. Both editions share settings and
+licensing under your Windows account. Moving the folder to another PC leaves
+those settings behind. Deleting it leaves them intact.
 
 <details>
 <summary><b>Notes per platform</b></summary>
 
-**Windows x64** — open PowerShell in the download folder and check the installer.
+**Windows x64** — open PowerShell in the download folder and check the file you chose.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_x64.exe | Format-List Path, Hash
+Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_x64.* | Format-List Path, Hash
 ```
 
 Only run the installer if the hash matches. Installing over an existing copy keeps your
