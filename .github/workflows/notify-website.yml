@@ -1,13 +1,13 @@
 name: Notify website
 
 # The Release lives in this repo, so the website sync is triggered from here:
-# whenever a Release goes live — whether the private build pipeline in
+# whenever a stable Release goes live — whether the private build pipeline in
 # alithon/spu flipped it out of draft, or someone published it by hand — tell
 # alithon.com to pull the assets onto the downloads page.
 #
 # POST /api/v3/releases/sync makes the daisy side download this Release's
-# .exe/.dmg/.tar.gz, verify their digests, refresh the rolling "latest"
-# copies, and upsert one Release row per platform. It is idempotent, so a
+# packages, verify their digests, refresh the rolling "latest" copies,
+# and upsert one Release row per package. It is idempotent, so a
 # re-run is always safe; re-syncing an older tag is how a rollback is done.
 #
 # This fires because the private repo publishes with a PAT. A Release
@@ -26,6 +26,8 @@ on:
 
 jobs:
   sync:
+    # Prereleases have their own download links. The stable sync API rejects them.
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
     runs-on: ubuntu-latest
     steps:
       - name: Trigger website sync

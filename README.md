@@ -62,10 +62,19 @@ What sets it apart from a plain terminal emulator:
 Download from GitHub Releases or the official site above. Check the SHA-256 for
 the exact file you downloaded before running it. Upgrade manually.
 
-**Windows ZIP** — Close any installed copy, extract the entire ZIP into a new
+**Windows ZIP (stable)** — Close any installed copy, extract the entire ZIP into a new
 folder and open `SerialPortUtility.exe`. Both editions share settings and
 licensing under your Windows account. Moving the folder to another PC leaves
 those settings behind. Deleting it leaves them intact.
+
+### Windows x64 portable preview
+
+[Download Portable Preview 1](https://github.com/alithon/serial-port-utility/releases/download/v6.7.0-portable-preview.1/SerialPortUtility-6.7.0-x64-Portable-Preview.zip) · [Release notes and SHA-256](https://github.com/alithon/serial-port-utility/releases/tag/v6.7.0-portable-preview.1)
+
+This unsigned preview still displays version 6.7.0. Extract it to a new,
+writable folder, keep `portable.ini` and run `SerialPortUtility.exe`. Settings,
+workspace and logs travel in `Data`. Sign-in and activation stay on the
+computer. Quit the app and back up `Data` before updating manually.
 
 <details>
 <summary><b>Notes per platform</b></summary>

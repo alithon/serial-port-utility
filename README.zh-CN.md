@@ -57,9 +57,17 @@
 **6.7.0 的 Windows x64 程序未签名。** SmartScreen 可能会显示警告。
 请通过上方的 GitHub 发布页或官网下载，核对对应文件的 SHA-256 后再运行。后续升级需手动操作。
 
-**Windows 免安装 ZIP** — 请先退出已安装的程序，完整解压到新文件夹，再打开
+**Windows 免安装 ZIP（稳定版）** — 请先退出已安装的程序，完整解压到新文件夹，再打开
 `SerialPortUtility.exe`。6.7.0 免安装版与安装版共享当前 Windows 用户的设置和授权。
 复制目录到其他电脑不会带走设置，删除目录也会保留本机设置。
+
+### Windows x64 完整便携版预览
+
+[下载便携版预览 1](https://github.com/alithon/serial-port-utility/releases/download/v6.7.0-portable-preview.1/SerialPortUtility-6.7.0-x64-Portable-Preview.zip) · [版本说明和 SHA-256](https://github.com/alithon/serial-port-utility/releases/tag/v6.7.0-portable-preview.1)
+
+此预览版未签名，程序内仍显示 6.7.0。完整解压到新的可写目录，保留 `portable.ini`，
+再打开 `SerialPortUtility.exe`。设置、工作区和日志保存在随目录移动的 `Data` 中。
+登录状态和设备授权留在本机。手动更新前请退出程序并备份 `Data`。
 
 <details>
 <summary><b>各平台安装说明</b></summary>
