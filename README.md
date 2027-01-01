@@ -46,35 +46,56 @@ What sets it apart from a plain terminal emulator:
 
 ## Download
 
+**[⬇ Get the latest release](https://github.com/alithon/serial-port-utility/releases/latest)** ·
+[Official downloads and SHA-256 checksums](https://alithon.com/downloads)
+
+Choose the **6.7.0** file for your processor. In the Windows filenames, `MMdd` is the
+four-digit build date (month and day).
+
 | Platform | File | Requirements |
 | --- | --- | --- |
-| **Windows** | `serial_port_utility_<version>_<MMdd>.exe` — installer | Windows 10 version 1809 (build 17763) or later, 64-bit |
-| **macOS** | `SerialPortUtility-v<version>.dmg` | macOS 12 Monterey or later, **Apple Silicon** |
-| **Linux** | `serial-port-utility-v<version>-linux-x86_64.tar.gz` | x86_64, glibc 2.35+ (Ubuntu 22.04 and later), Qt 6.8 runtime |
+| **Windows x64** | `serial_port_utility_670_<MMdd>_x64.exe` | Windows 10 version 1809 (build 17763) or later, Intel or AMD x64 |
+| **Windows ARM64** | `serial_port_utility_670_<MMdd>_arm64.exe` | Windows on ARM64 |
+| **macOS** | `SerialPortUtility-v6.7.0-universal.dmg` | macOS 12 Monterey or later, Apple silicon or Intel |
+| **Linux** | `serial-port-utility-v6.7.0-linux-x86_64.AppImage` | x86_64, Ubuntu 22.04 or later, Qt included |
 
-**[⬇ Get the latest release](https://github.com/alithon/serial-port-utility/releases/latest)**
-
-Downloads are also served from [alithon.com/downloads](https://alithon.com/downloads), which
-lists the SHA-256 of every build — worth checking whichever mirror you use.
+**Both Windows installers for 6.7.0 are unsigned.** SmartScreen may show a warning.
+Download the matching installer manually from GitHub Releases or the official site above.
+Verify its SHA-256 against the published value for that exact file before running it.
+**Upgrading from 6.7.0 on Windows also requires manual installation.**
 
 <details>
 <summary><b>Notes per platform</b></summary>
 
-**Windows** — run the installer and follow the prompts. Installing over an existing copy keeps
-your settings and license.
+**Windows** — open PowerShell in the download folder and check the installer.
 
-**macOS** — copy the app from the `.dmg` to Applications. Check that the build supports your Mac's architecture. If first launch is blocked, verify the download source and check **System Settings → Privacy & Security**; do not disable system-wide security. Mac App Store is an alternative download channel.
-
-**Linux** — the archive holds a dynamically linked binary, so install the Qt 6.8 runtime first
-(Qt Widgets, Network, SerialPort and Core5Compat). Check the version supplied by your distribution: installing packages named `qt6-*` does not guarantee Qt 6.8. Follow the selected release's runtime instructions before starting the executable:
-
-```bash
-tar xzf serial-port-utility-*-linux-x86_64.tar.gz
-./SerialPortUtility
+```powershell
+Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_*.exe | Format-List Path, Hash
 ```
 
-Accessing a serial port normally requires membership of the `dialout` group:
-`sudo usermod -aG dialout $USER` (log out and back in).
+Only run the installer if the hash matches. Installing over an existing copy keeps your
+settings and license.
+
+**macOS** — open the universal `.dmg` and drag the app to Applications. The direct download
+supports **Help → Check for Updates**. Mac App Store copies update through the store.
+
+**Linux** — the AppImage includes Qt and its plugins. In the download folder, make the
+file executable and launch it.
+
+```bash
+chmod +x serial-port-utility-v6.7.0-linux-x86_64.AppImage
+./serial-port-utility-v6.7.0-linux-x86_64.AppImage
+```
+
+If FUSE is unavailable, extract the AppImage and run the bundled launcher.
+
+```bash
+./serial-port-utility-v6.7.0-linux-x86_64.AppImage --appimage-extract
+./squashfs-root/AppRun
+```
+
+If Ubuntu or Debian denies access to a serial port owned by the `dialout` group, run
+`sudo usermod -aG dialout "$USER"`, then log out and back in.
 
 </details>
 
@@ -439,7 +460,7 @@ Serial Port Utility comes in two editions, **SPU Free** and **SPU Pro**. Free ne
 | --- | --- |
 | Modbus request builder | 5 frame inserts or copies each time SPU starts |
 | X/YMODEM file transfer | 3 transfers each time SPU starts, sending or receiving, files up to 128 KB |
-| Auto reply | 3 enabled rules per connection; 10 replies each time SPU starts, then replies pause |
+| Auto reply | 3 enabled rules per connection and 100 replies per launch across all connections, including simulated devices and Modbus slaves |
 | Sequences | 3 runs each time SPU starts, the first 5 steps of each, repeated at most 3 times; `.spucmd` import only |
 | Lua scripts | 3 runs each time SPU starts, up to 5 minutes each; a run that fails or is stopped within 30 seconds does not count |
 | Real-time plot | The first 2 channels, 120 seconds of plotting each time SPU starts; CSV export and measuring cursors are Pro |
