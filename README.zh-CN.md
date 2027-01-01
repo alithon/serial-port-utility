@@ -45,26 +45,26 @@
 **[⬇ 获取最新版本](https://github.com/alithon/serial-port-utility/releases/latest)** ·
 [官网下载与 SHA-256 校验值](https://alithon.com/downloads?lang=zh)
 
-按处理器架构选择 **6.7.0** 安装包。Windows 文件名中的 `MMdd` 是四位构建日期（月、日）。
+**6.7.0** 首批提供以下三个安装包。**Windows ARM64** 安装包暂未提供，稍后补发。
+Windows x64 文件名中的 `MMdd` 是四位构建日期（月、日）。
 
 | 平台 | 安装包 | 运行要求 |
 | --- | --- | --- |
 | **Windows x64** | `serial_port_utility_670_<MMdd>_x64.exe` | Windows 10 1809（内部版本 17763）及以上，Intel 或 AMD x64 |
-| **Windows ARM64** | `serial_port_utility_670_<MMdd>_arm64.exe` | 搭载 ARM64 处理器的 Windows 电脑 |
 | **macOS** | `SerialPortUtility-v6.7.0-universal.dmg` | macOS 12 Monterey 及以上，Apple 芯片或 Intel |
 | **Linux** | `serial-port-utility-v6.7.0-linux-x86_64.AppImage` | x86_64，Ubuntu 22.04 及以上，内含 Qt |
 
-**6.7.0 的两个 Windows 安装包均未签名。** SmartScreen 可能会显示警告。
+**6.7.0 的 Windows x64 安装包未签名。** SmartScreen 可能会显示警告。
 请通过上方的 GitHub 发布页或官网手动下载，核对对应文件的 SHA-256 后再安装。
-**从 Windows 版 6.7.0 升级到后续版本也需手动安装。**
+**从 Windows x64 版 6.7.0 升级到后续版本也需手动安装。**
 
 <details>
 <summary><b>各平台安装说明</b></summary>
 
-**Windows** —— 在下载目录打开 PowerShell，运行以下命令查看安装包的 SHA-256。
+**Windows x64** —— 在下载目录打开 PowerShell，运行以下命令查看安装包的 SHA-256。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_*.exe | Format-List Path, Hash
+Get-FileHash -Algorithm SHA256 .\serial_port_utility_670_*_x64.exe | Format-List Path, Hash
 ```
 
 仅在校验值与官网公布的对应文件一致时运行安装程序。覆盖安装会保留已有设置与授权。
